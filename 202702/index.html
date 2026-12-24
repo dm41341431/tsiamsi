@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的空軍爸爸｜台語籤詩</title>
+<meta name="claude:search" content="繪本特展的台語籤詩朗讀頁，掃描籤詩紙上的 QR Code 後打開，可以聽台語錄音並對照漢字與台羅。深藍與米白配色，一次顯示一首籤詩，下方可切換十首。類似廟宇籤詩解籤頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=LXGW+Marker+Gothic&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"TC Fix";src:url(tcfix.woff2) format("woff2");unicode-range:U+3001-3002,U+300A-300D,U+2014,U+2026,U+591A,U+FF01,U+FF08-FF09,U+FF0C,U+FF1A-FF1B,U+FF1F}
+:root{color-scheme:light dark;--bg:light-dark(#F5F1E8,#141a26);--ink:light-dark(#1E1C1A,#F5F1E8);--sub:light-dark(#7C766D,#a9b3c4);--card:light-dark(#fff,#1d2536);--lo:light-dark(#1C5BB4,#B7D0F3);--navy:#2356A6;--yel:#F4C02E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",sans-serif;overflow-x:clip}
+.h{font-family:"TC Fix","LXGW Marker Gothic","Noto Sans TC",sans-serif;font-weight:400}
+.lo{font-family:Andika,"Noto Sans TC",sans-serif;color:var(--lo)}
+header{background:var(--navy);color:#fff;padding:18px 16px 60px;text-align:center}
+header img{height:64px;filter:brightness(0) invert(1)}
+header p{margin:6px 0 0;color:#B7D0F3;font-size:15px}
+main{max-width:560px;margin:-44px auto 0;padding:0 16px 40px}
+.card{background:var(--card);border-radius:22px;padding:22px 20px 24px;box-shadow:0 2px 0 rgba(0,0,0,.06);border:2px dashed #8DB4E8;position:relative}
+.no{display:flex;align-items:center;gap:12px}
+.no b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--yel);color:#1E1C1A;display:flex;align-items:center;justify-content:center;font-size:24px}
+.no span{font-size:28px;line-height:1.1}
+.no small{display:block;font-size:14px;color:var(--sub);font-family:"Noto Sans TC"}
+.yue{position:absolute;right:16px;top:14px;width:54px;opacity:.9}
+.lines{margin:20px 0 6px;list-style:none;padding:0}
+.lines li{padding:8px 0;border-bottom:2px solid light-dark(#E6EEF9,#2a3550)}
+.lines li.on{background:light-dark(#FFF6D6,#33301e);border-radius:8px;padding-inline:8px;margin-inline:-8px}
+.lines .h{font-size:30px;line-height:1.25;letter-spacing:.04em}
+.lines .lo{font-size:16px}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin:18px 0 4px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 19px "Noto Sans TC";cursor:pointer}
+.play:focus-visible,.tabs a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.play svg{width:26px;height:26px}
+.play[disabled]{background:light-dark(#d9d4c8,#3a4255);color:var(--sub);cursor:default}
+.note{text-align:center;font-size:14px;color:var(--sub);margin:4px 0 0}
+.jie{margin-top:18px;padding:14px 16px;background:light-dark(#EEF3FB,#222c42);border-radius:14px;font-size:16px}
+.jie b{color:var(--lo);margin-right:6px}
+.say{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--yel);color:#1E1C1A}
+.say small{font-size:14px}
+.say .h{display:block;font-size:24px;line-height:1.3;margin:2px 0}
+.say .lo{color:#1C3F80}
+h2{font-size:20px;margin:30px 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid transparent;font-size:13px;line-height:1.2}
+.tabs a b{font-size:20px;font-family:"TC Fix","LXGW Marker Gothic"}
+.tabs a[aria-current]{border-color:var(--navy);background:light-dark(#E6EEF9,#24324d)}
+footer{text-align:center;font-size:13px;color:var(--sub);padding:10px 16px 30px}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="這久閱講 台語講出聲">
+<p>轉譯繪本特展《我的空軍爸爸》・逐支攏是好籤</p>
+</header>
+<main>
+<article class="card" id="card" aria-live="polite"></article>
+<h2 class="h">閣抽一支？</h2>
+<nav class="tabs" id="tabs" aria-label="十首籤詩"></nav>
+</main>
+<footer>籤詩台語與台羅待語言顧問校對<br>雲林縣政府主辦・文化部協辦・青年放大有限公司執行</footer>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const NUM='一二三四五六七八九十';
+const P=[
+['阿爸','a-pah',[['阿爸駛機佇天頂','A-pah sái ki tī thinn-tíng'],['日曆一張一張算','Ji̍t-li̍k tsi̍t tiunn tsi̍t tiunn sǹg'],['莫嫌等待日子長','Mài hiâm tán-thāi ji̍t-tsí tn̂g'],['轉來相攬滿厝光','Tńg--lâi sio-lám buán tshù kng']],'等待很長，但每撕一張日曆，就離見面更近一天。'],
+['飛行機','hue-lîng-ki',[['飛行機仔飛真懸','Hue-lîng-ki-á pue tsin kuân'],['阿爸佇頂顧天邊','A-pah tī tíng kòo thinn-pinn'],['阮佇塗跤擛擛手','Guán tī thôo-kha ia̍t-ia̍t tshiú'],['心意隨風送予伊','Sim-ì suî hong sàng hōo i']],'飛機飛得很高，爸爸在天上守護大家；我在地上揮手，把心意送給他。'],
+['天頂','thinn-tíng',[['天頂星光一粒粒','Thinn-tíng tshinn-kng tsi̍t lia̍p lia̍p'],['親像阿爸目睭金','Tshin-tshiūnn a-pah ba̍k-tsiu kim'],['暗暝看天免孤單','Àm-mî khuànn thinn bián koo-tuann'],['伊嘛看著阮的心','I mā khuànn-tio̍h guán ê sim']],'夜空的星星像爸爸亮晶晶的眼睛，抬頭看天就不孤單。'],
+['日曆','ji̍t-li̍k',[['日曆拆落一張紙','Ji̍t-li̍k thiah lo̍h tsi̍t tiunn tsuá'],['相見的日閣較近','Sio-kìnn ê ji̍t koh khah kīn'],['十二工過七工來','Tsa̍p-jī kang kuè tshit kang lâi'],['歡喜就佇門口等','Huann-hí tō tī mn̂g-kháu tán']],'每撕一張日曆就更靠近見面；12 天過去，7 天的假期就來了。'],
+['等','tán',[['等人毋免目屎流','Tán lâng m̄-bián ba̍k-sái lâu'],['畫一張圖寫一字','Uē tsi̍t tiunn tôo siá tsi̍t jī'],['做好家己的代誌','Tsò hó ka-kī ê tāi-tsì'],['阿爸看著笑微微','A-pah khuànn-tio̍h tshiò-bî-bî']],'等待時不用難過，把自己的事情做好，爸爸看到會很開心。'],
+['抱','phō',[['阿爸轉來抱牢牢','A-pah tńg--lâi phō tiâu-tiâu'],['規厝笑聲鬧熱滾','Kui tshù tshiò-siann lāu-jia̍t-kún'],['做伙食飯做伙耍','Tsò-hué tsia̍h-pn̄g tsò-hué sńg'],['七工攏是好時光','Tshit kang lóng sī hó sî-kong']],'爸爸回來緊緊抱住我，一起吃飯一起玩，7 天都是好時光。'],
+['數念','siàu-liām',[['數念親像一條線','Siàu-liām tshin-tshiūnn tsi̍t tiâu suànn'],['一頭牽佇阮手邊','Tsi̍t thâu khan tī guán tshiú-pinn'],['一頭縛佇阿爸身','Tsi̍t thâu pa̍k tī a-pah sin'],['毋驚路遠幾千里','M̄ kiann lōo hn̄g kuí tshing lí']],'想念像一條線，一端在我手上，一端繫著爸爸，再遠都連在一起。'],
+['歡喜','huann-hí',[['門鈴一響心頭跳','Mn̂g-lîng tsi̍t hiáng sim-thâu thiàu'],['阿爸揹包轉來矣','A-pah phāinn pau tńg--lâi--ah'],['歡喜跳甲欲飛起','Huann-hí thiàu kah beh pue--khí'],['今仔日是好日子','Kin-á-ji̍t sī hó ji̍t-tsí']],'門鈴一響，爸爸背著背包回來了，開心得像要飛起來。'],
+['轉來','tńg--lâi',[['出門彼時講再會','Tshut-mn̂g hit-sî kóng tsài-huē'],['轉來一聲我轉來','Tńg--lâi tsi̍t siann guá tńg--lâi'],['規家大細門口等','Kui ke tuā-sè mn̂g-kháu tán'],['笑聲飛過厝邊來','Tshiò-siann pue kuè tshù-pinn lâi']],'出門說再見，回來說「我回來了」，全家在門口等，笑聲傳到鄰居家。'],
+['軍人','kun-jîn',[['軍人守護咱的家','Kun-jîn siú-hōo lán ê ke'],['風吹日曝無怨嗟','Hong tshue ji̍t pha̍k bô uàn-tsheh'],['咱嘛會曉講多謝','Lán mā ē-hiáu kóng to-siā'],['平安轉來是福氣','Pîng-an tńg--lâi sī hok-khì']],'軍人風吹日曬守護我們，我們也要說聲謝謝，平安回家就是福氣。']
+];
+const SAY=[["我的阿爸是空軍。", "Guá ê a-pah sī khong-kun."], ["飛行機飛足懸。", "Hue-lîng-ki pue tsiok kuân."], ["天頂有星。", "Thinn-tíng ū tshinn."], ["我逐工拆一張日曆。", "Guá ta̍k-kang thiah tsi̍t tiunn ji̍t-li̍k."], ["我咧等阿爸。", "Guá teh tán a-pah."], ["阿爸共我抱牢牢。", "A-pah kā guá phō tiâu-tiâu."], ["我真數念阿爸。", "Guá tsin siàu-liām a-pah."], ["阿爸轉來，我足歡喜。", "A-pah tńg--lâi, guá tsiok huann-hí."], ["阿爸今仔日轉來矣！", "A-pah kin-á-ji̍t tńg--lâi--ah!"], ["軍人真辛苦。", "Kun-jîn tsin sin-khóo."]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const card=document.getElementById('card'),tabs=document.getElementById('tabs'),au=document.getElementById('au');
+const icoPlay='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',icoStop='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+let cur=0;
+const idx=()=>{const m=/^#s(\d{1,2})$/.exec(location.hash);const n=m?+m[1]:1;return n>=1&&n<=10?n-1:0};
+function render(){
+  cur=idx();const [w,wl,ls,jie]=P[cur],sy=SAY[cur];
+  au.pause();au.src='audio/'+String(cur+1).padStart(2,'0')+'.mp3';
+  card.innerHTML=`<img class="yue" src="yue.png" alt="">
+  <div class="no"><b class="h">${NUM[cur]}</b><span class="h">第${NUM[cur]}首・${esc(w)}<small>${esc(wl)}</small></span></div>
+  <ol class="lines">${ls.map((l,i)=>`<li data-i="${i}"><div class="h">${esc(l[0])}</div><div class="lo">${esc(l[1])}</div></li>`).join('')}</ol>
+  <button class="play" id="play" type="button">${icoPlay}<span>聽台語唸這首</span></button>
+  <p class="note" id="note">開聲音，用台語聽一遍，再跟咧唸一遍</p>
+  <div class="jie"><b>解曰</b>${esc(jie)}</div>
+  <div class="say"><small>今仔日講一句</small><span class="h">${esc(sy[0])}</span><span class="lo">${esc(sy[1])}</span></div>`;
+  tabs.innerHTML=P.map((p,i)=>`<a href="#s${i+1}"${i===cur?' aria-current="page"':''}><b>${NUM[i]}</b>${esc(p[0])}</a>`).join('');
+  document.getElementById('play').addEventListener('click',toggle);
+  fetch(au.src,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{const b=document.getElementById('play');b.disabled=true;b.innerHTML=icoPlay+'<span>錄音準備中</span>';document.getElementById('note').textContent='錄音還在準備，先照台羅唸看覓！'});
+}
+function setBtn(on){const b=document.getElementById('play');if(b&&!b.disabled)b.innerHTML=(on?icoStop:icoPlay)+`<span>${on?'停止':'聽台語唸這首'}</span>`}
+function toggle(){if(au.paused){au.currentTime=0;au.play().then(()=>setBtn(true)).catch(()=>{document.getElementById('note').textContent='播放不出來，請確認手機有開聲音'})}else{au.pause();setBtn(false)}}
+au.addEventListener('ended',()=>setBtn(false));
+addEventListener('hashchange',()=>{render();scrollTo({top:0,behavior:'smooth'})});
+render();
+}
+</script>
+</body>
+</html>
